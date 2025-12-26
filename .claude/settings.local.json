@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cat:*)",
+      "Bash(grep:*)",
+      "Bash(poetry install:*)",
+      "Bash(poetry lock:*)",
+      "Bash(mkdir:*)",
+      "Bash(ruff format:*)",
+      "Bash(ruff check:*)",
+      "Bash(pyright:*)",
+      "Bash(npm install)",
+      "Bash(npx tsc:*)",
+      "Bash(python -m pytest:*)"
+    ]
+  }
+}

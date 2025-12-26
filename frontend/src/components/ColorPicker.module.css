@@ -1,0 +1,171 @@
+/* Hue Selector */
+.hueSelector {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+
+.instruction {
+  text-align: center;
+  color: #888;
+  font-size: 14px;
+  margin: 0;
+}
+
+.hueGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 8px;
+}
+
+.hueBucket {
+  aspect-ratio: 1;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: transform 0.15s, box-shadow 0.15s;
+  position: relative;
+  overflow: hidden;
+}
+
+.hueBucket::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.15) 0%,
+    transparent 50%,
+    rgba(0, 0, 0, 0.15) 100%
+  );
+}
+
+.hueBucket:active {
+  transform: scale(0.95);
+}
+
+.bucketLabel {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  position: relative;
+  z-index: 1;
+}
+
+.bucketCount {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.8);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  position: relative;
+  z-index: 1;
+}
+
+.grayBucket {
+  background: linear-gradient(135deg, #666 0%, #333 100%);
+}
+
+/* Color Grid */
+.colorGridContainer {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.gridHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border-bottom: 1px solid #333;
+}
+
+.backButton {
+  background: #333;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.backButton:hover {
+  background: #444;
+}
+
+.bucketTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.colorCount {
+  font-size: 12px;
+  color: #888;
+  margin-left: auto;
+}
+
+.colorGrid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  padding: 12px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  align-content: start;
+}
+
+.colorSwatch {
+  aspect-ratio: 1;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.1s, border-color 0.1s;
+  min-height: 40px;
+}
+
+.colorSwatch:hover {
+  transform: scale(1.1);
+  z-index: 1;
+}
+
+.colorSwatch.selected {
+  border-color: #fff;
+  box-shadow: 0 0 0 2px #4a9eff;
+  transform: scale(1.1);
+  z-index: 1;
+}
+
+/* Selected Preview */
+.selectedPreview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-top: 1px solid #333;
+  background: #1a1a1a;
+}
+
+.previewSwatch {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  border: 2px solid #444;
+}
+
+.previewLabel {
+  font-family: monospace;
+  font-size: 16px;
+  color: #888;
+}

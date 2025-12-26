@@ -1,0 +1,28 @@
+version: "0.1"
+processes:
+  redis:
+    command: "redis-server --port 0 --unixsocket ${REDIS_SOCKET_PATH} --unixsocketperm 700 --dir ${XDG_STATE_HOME}/redis/"
+    shutdown:
+      signal: 15
+      timeout: 10s
+    readiness_probe:
+      exec:
+        command: "redis-cli -s ${REDIS_SOCKET_PATH} ping"
+      interval: 5s
+      timeout: 3s
+
+  api:
+    command: "uvicorn hues.app:app --reload --host 0.0.0.0 --port 8000"
+    depends_on:
+      redis:
+        condition: process_healthy
+    environment:
+      - "REDIS_SOCKET_PATH=${REDIS_SOCKET_PATH}"
+
+  frontend:
+    command: "npm run dev"
+    working_dir: "./frontend"
+    depends_on:
+      api:
+        condition: process_started
+
